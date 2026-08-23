@@ -1,1 +1,32 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Work Report - Ward 29</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-dark bg-primary"><div class="container"><a href="/" class="navbar-brand">← Dashboard</a><span class="text-white">Work Report</span></div></nav>
+<div class="container mt-3">
+<div class="d-flex justify-content-between mb-3">
+    <h5>Ward 29 - All Drains Report</h5>
+    <a href="/export-excel" class="btn btn-success btn-sm">Export Excel</a>
+</div>
+<div class="card">
+<div class="table-responsive">
+<table class="table table-bordered table-sm">
+<thead class="table-primary"><tr><th>SL NO</th><th>WARD NO</th><th>ID NO</th><th>DRAIN LOCATION</th><th>LAST SPRAYED</th><th>STATUS</th><th>PHOTO (S3)</th></tr></thead>
+<tbody>
+{% for r in reports %}
+<tr>
+<td>{{ r.sl_no }}</td><td>{{ r.ward_no }}</td><td>{{ r.id_no }}</td><td>{{ r.location }}</td><td>{{ r.last_date }}</td><td>{{ r.status }}</td>
+<td>{% if r.photo_url %}<a href="{{ r.photo_url }}" target="_blank"><img src="{{ r.photo_url }}" style="height:50px"></a>{% else %}No photo{% endif %}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</body>
+</html>
 
